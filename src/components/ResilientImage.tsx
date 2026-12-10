@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LEGACY_IMAGE_MAP } from '../data/catalog';
 
 interface ResilientImageProps {
   src: string;
@@ -14,8 +15,9 @@ export function ResilientImage({
   fallbackTitle = 'E.K PERFUMES',
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
+  const resolvedSrc = LEGACY_IMAGE_MAP[src] || src;
 
-  if (!src || hasError) {
+  if (!resolvedSrc || hasError) {
     return (
       <div
         role="img"
@@ -44,7 +46,7 @@ export function ResilientImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}

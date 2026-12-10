@@ -6,32 +6,47 @@ export const WHATSAPP_BASE_URL = `https://wa.me/${BUSINESS_PHONE_E164}`;
 export const STANDARD_SHIPPING_PKR = 250;
 export const FREE_SHIPPING_THRESHOLD_PKR = 6000;
 
-export const HERO_IMAGE_PATH = '/src/assets/images/hero_ek_perfumes_1796908578796.jpg';
+export const HERO_IMAGE_PATH = '/src/assets/images/hero_ek_logo_1796921745022.jpg';
+
+export const LEGACY_IMAGE_MAP: Record<string, string> = {
+  '/src/assets/images/hero_ek_perfumes_1796908578796.jpg':
+    '/src/assets/images/hero_ek_logo_1796921745022.jpg',
+  '/src/assets/images/perfume_oud_royal_1796908577516.jpg':
+    '/src/assets/images/oud_royal_ek_logo_1796921744383.jpg',
+  '/src/assets/images/perfume_amber_velvet_1796908578624.jpg':
+    '/src/assets/images/amber_velvet_ek_logo_1796921745071.jpg',
+  '/src/assets/images/perfume_white_musk_1796908579120.jpg':
+    '/src/assets/images/white_musk_ek_logo_1796921747249.jpg',
+  '/src/assets/images/perfume_saffron_noir_1796908579970.jpg':
+    '/src/assets/images/saffron_noir_ek_logo_1796921745682.jpg',
+  '/src/assets/images/perfume_rose_attar_1796908580174.jpg':
+    '/src/assets/images/rose_attar_ek_logo_1796921746736.jpg',
+};
 
 export const STUDIO_IMAGE_PRESETS = [
   {
-    label: 'Oud Royal Flacon',
-    path: '/src/assets/images/perfume_oud_royal_1796908577516.jpg',
+    label: 'Oud Royal Flacon (E.K Label)',
+    path: '/src/assets/images/oud_royal_ek_logo_1796921744383.jpg',
   },
   {
-    label: 'Amber Velvet Flacon',
-    path: '/src/assets/images/perfume_amber_velvet_1796908578624.jpg',
+    label: 'Amber Velvet Flacon (E.K Label)',
+    path: '/src/assets/images/amber_velvet_ek_logo_1796921745071.jpg',
   },
   {
-    label: 'White Musk Crystal',
-    path: '/src/assets/images/perfume_white_musk_1796908579120.jpg',
+    label: 'White Musk Crystal (E.K Label)',
+    path: '/src/assets/images/white_musk_ek_logo_1796921747249.jpg',
   },
   {
-    label: 'Saffron Noir Flacon',
-    path: '/src/assets/images/perfume_saffron_noir_1796908579970.jpg',
+    label: 'Saffron Noir Flacon (E.K Label)',
+    path: '/src/assets/images/saffron_noir_ek_logo_1796921745682.jpg',
   },
   {
-    label: 'Rose Attar Crystal',
-    path: '/src/assets/images/perfume_rose_attar_1796908580174.jpg',
+    label: 'Rose Attar Crystal (E.K Label)',
+    path: '/src/assets/images/rose_attar_ek_logo_1796921746736.jpg',
   },
   {
-    label: 'Signature Duo Editorial',
-    path: '/src/assets/images/hero_ek_perfumes_1796908578796.jpg',
+    label: 'Signature Duo Editorial (E.K Label)',
+    path: '/src/assets/images/hero_ek_logo_1796921745022.jpg',
   },
 ];
 
@@ -75,7 +90,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       heart: 'Aged Assam Oud, Smoked Cedar, Incense',
       base: 'Saddle Leather, Patchouli, Vetiver',
     },
-    imageUrl: '/src/assets/images/perfume_oud_royal_1796908577516.jpg',
+    imageUrl: '/src/assets/images/oud_royal_ek_logo_1796921744383.jpg',
     variants: [
       { size: '30ml', pricePkr: 4200, stock: 18 },
       { size: '50ml', pricePkr: 6400, stock: 24 },
@@ -101,7 +116,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       heart: 'Labdanum Resin, Warm Benzoin, Jasmine',
       base: 'Roasted Tonka Bean, Vanilla Absolute, Sandalwood',
     },
-    imageUrl: '/src/assets/images/perfume_amber_velvet_1796908578624.jpg',
+    imageUrl: '/src/assets/images/amber_velvet_ek_logo_1796921745071.jpg',
     variants: [
       { size: '30ml', pricePkr: 3900, stock: 15 },
       { size: '50ml', pricePkr: 5900, stock: 20 },
@@ -127,7 +142,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       heart: 'Florentine Iris, Orange Blossom, Peony',
       base: 'White Skin Musk, Cashmeran, Pale Cedar',
     },
-    imageUrl: '/src/assets/images/perfume_white_musk_1796908579120.jpg',
+    imageUrl: '/src/assets/images/white_musk_ek_logo_1796921747249.jpg',
     variants: [
       { size: '30ml', pricePkr: 3400, stock: 22 },
       { size: '50ml', pricePkr: 5200, stock: 19 },
@@ -153,7 +168,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       heart: 'Guaiac Wood, Myrrh, Turkish Rose',
       base: 'Black Amber, Dark Oud, Labdanum',
     },
-    imageUrl: '/src/assets/images/perfume_saffron_noir_1796908579970.jpg',
+    imageUrl: '/src/assets/images/saffron_noir_ek_logo_1796921745682.jpg',
     variants: [
       { size: '30ml', pricePkr: 4600, stock: 10 },
       { size: '50ml', pricePkr: 6900, stock: 16 },
@@ -179,7 +194,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       heart: 'Damask Rose, Taif Rose, Magnolia',
       base: 'White Amber, Mysore Sandalwood, Soft Musk',
     },
-    imageUrl: '/src/assets/images/perfume_rose_attar_1796908580174.jpg',
+    imageUrl: '/src/assets/images/rose_attar_ek_logo_1796921746736.jpg',
     variants: [
       { size: '30ml', pricePkr: 3600, stock: 16 },
       { size: '50ml', pricePkr: 5500, stock: 21 },
@@ -205,7 +220,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       heart: 'Saffron Noir · Rose Damascena',
       base: '5 × 10ml Refillable Glass Atomizers (50ml Total)',
     },
-    imageUrl: '/src/assets/images/hero_ek_perfumes_1796908578796.jpg',
+    imageUrl: '/src/assets/images/hero_ek_logo_1796921745022.jpg',
     variants: [
       { size: '5 x 10ml Set', pricePkr: 4950, stock: 25 },
       { size: 'Gift Edition + Pouch', pricePkr: 5600, stock: 12 },
