@@ -1,0 +1,236 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'eshak2512@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+        'slug', 'name', 'subtitle', 'category', 'collectionTag',
+        'concentration', 'description', 'notes', 'imageUrl',
+        'variants', 'basePricePkr', 'totalStock', 'isActive',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'slug', 'name', 'subtitle', 'category', 'collectionTag',
+        'concentration', 'description', 'notes', 'imageUrl',
+        'variants', 'basePricePkr', 'totalStock', 'isActive',
+        'createdAt', 'updatedAt'
+      ])
+      && data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 120 && data.slug.matches('^[a-z0-9\\-]+$')
+      && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+      && data.subtitle is string && data.subtitle.size() >= 2 && data.subtitle.size() <= 140
+      && data.category in ['Oud & Woody', 'Amber & Oriental', 'Floral & Musk', 'Fresh & Citrus', 'Discovery Sets']
+      && data.collectionTag in ['Featured', 'Best Seller', 'New Arrival', 'Signature']
+      && data.concentration in ['Extrait de Parfum', 'Eau de Parfum', 'Attar Oil']
+      && data.description is string && data.description.size() >= 10 && data.description.size() <= 1500
+      && data.notes is map
+      && data.notes.keys().hasAll(['top', 'heart', 'base'])
+      && data.notes.keys().hasOnly(['top', 'heart', 'base'])
+      && data.notes.top is string && data.notes.top.size() >= 1 && data.notes.top.size() <= 200
+      && data.notes.heart is string && data.notes.heart.size() >= 1 && data.notes.heart.size() <= 200
+      && data.notes.base is string && data.notes.base.size() >= 1 && data.notes.base.size() <= 200
+      && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 500
+      && data.variants is list && data.variants.size() >= 1 && data.variants.size() <= 6
+      && data.variants[0] is map
+      && data.variants[0].keys().hasAll(['size', 'pricePkr', 'stock'])
+      && data.variants[0].keys().hasOnly(['size', 'pricePkr', 'stock'])
+      && data.variants[0].size is string && data.variants[0].size.size() >= 1 && data.variants[0].size.size() <= 30
+      && data.variants[0].pricePkr is number && data.variants[0].pricePkr >= 0
+      && data.variants[0].stock is number && data.variants[0].stock >= 0
+      && data.basePricePkr is number && data.basePricePkr >= 0
+      && data.totalStock is number && data.totalStock >= 0
+      && data.isActive is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'orderNumber', 'userId', 'customerName', 'phone', 'email',
+        'address', 'city', 'notes', 'paymentMethod', 'paymentStatus',
+        'status', 'items', 'subtotalPkr', 'shippingPkr', 'totalPkr',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'orderNumber', 'userId', 'customerName', 'phone', 'email',
+        'address', 'city', 'notes', 'paymentMethod', 'paymentStatus',
+        'status', 'items', 'subtotalPkr', 'shippingPkr', 'totalPkr',
+        'createdAt', 'updatedAt'
+      ])
+      && data.orderNumber is string && data.orderNumber.size() >= 3 && data.orderNumber.size() <= 32 && data.orderNumber.matches('^[A-Z0-9\\-]+$')
+      && data.userId is string && data.userId.size() <= 128
+      && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100
+      && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 25
+      && data.email is string && data.email.size() <= 120
+      && data.address is string && data.address.size() >= 5 && data.address.size() <= 300
+      && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
+      && data.notes is string && data.notes.size() <= 500
+      && data.paymentMethod in ['Cash on Delivery', 'Bank Transfer']
+      && data.paymentStatus in ['Pending', 'Awaiting Verification', 'Paid']
+      && data.status in ['Pending', 'Confirmed', 'Dispatched', 'Delivered', 'Cancelled']
+      && data.items is list && data.items.size() >= 1 && data.items.size() <= 20
+      && data.items[0] is map
+      && data.items[0].keys().hasAll(['productId', 'name', 'size', 'quantity', 'unitPrice'])
+      && data.items[0].keys().hasOnly(['productId', 'name', 'size', 'quantity', 'unitPrice'])
+      && data.items[0].productId is string && data.items[0].productId.size() >= 1 && data.items[0].productId.size() <= 128
+      && data.items[0].name is string && data.items[0].name.size() >= 1 && data.items[0].name.size() <= 100
+      && data.items[0].size is string && data.items[0].size.size() >= 1 && data.items[0].size.size() <= 30
+      && data.items[0].quantity is number && data.items[0].quantity >= 1 && data.items[0].quantity <= 50
+      && data.items[0].unitPrice is number && data.items[0].unitPrice >= 0
+      && data.subtotalPkr is number && data.subtotalPkr >= 0
+      && data.shippingPkr is number && data.shippingPkr >= 0
+      && data.totalPkr is number && data.totalPkr >= 0
+      && data.totalPkr == data.subtotalPkr + data.shippingPkr
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['name', 'contact', 'message', 'status', 'createdAt'])
+      && data.keys().hasOnly(['name', 'contact', 'message', 'status', 'createdAt'])
+      && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+      && data.contact is string && data.contact.size() >= 5 && data.contact.size() <= 120
+      && data.message is string && data.message.size() >= 5 && data.message.size() <= 1500
+      && data.status in ['New', 'Reviewed']
+      && data.createdAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['customerName', 'city', 'productName', 'rating', 'comment', 'isPublished', 'createdAt'])
+      && data.keys().hasOnly(['customerName', 'city', 'productName', 'rating', 'comment', 'isPublished', 'createdAt'])
+      && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80
+      && data.city is string && data.city.size() >= 2 && data.city.size() <= 60
+      && data.productName is string && data.productName.size() >= 2 && data.productName.size() <= 100
+      && data.rating is number && data.rating >= 1 && data.rating <= 5
+      && data.comment is string && data.comment.size() >= 5 && data.comment.size() <= 600
+      && data.isPublished is bool
+      && data.createdAt is timestamp;
+    }
+
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+      && data.keys().hasOnly(['email', 'role', 'createdAt'])
+      && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+      && data.role == 'admin'
+      && data.createdAt is timestamp;
+    }
+
+    // Products catalog: public active read, admin-only write
+    match /products/{productId} {
+      allow get: if isValidId(productId) && (existing().isActive == true || isAdmin());
+      allow list: if existing().isActive == true || isAdmin();
+      allow create: if isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    // Orders: customer create with strict initial status, PII-isolated read, admin status management
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (
+        isAdmin() ||
+        (isSignedIn() && existing().userId == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow create: if isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().status == 'Pending'
+        && (
+          (incoming().paymentMethod == 'Cash on Delivery' && incoming().paymentStatus == 'Pending') ||
+          (incoming().paymentMethod == 'Bank Transfer' && incoming().paymentStatus == 'Awaiting Verification')
+        )
+        && (incoming().userId == '' || (isSignedIn() && incoming().userId == request.auth.uid))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().orderNumber == existing().orderNumber
+        && incoming().userId == existing().userId
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paymentStatus', 'notes', 'updatedAt']);
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    // Contact inquiries: public create with 'New' status, admin-only read/update/delete
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().status == 'New'
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // Reviews: published reviews publicly readable, admin-curated writes
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (existing().isPublished == true || isAdmin());
+      allow list: if existing().isPublished == true || isAdmin();
+      allow create: if isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().createdAt == existing().createdAt
+        && isAdmin();
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    // Admins RBAC registry
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(uid)
+        && isValidAdmin(incoming())
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+  }
+}

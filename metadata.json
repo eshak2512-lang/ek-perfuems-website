@@ -1,0 +1,6 @@
+{
+  "name": "E.K PERFUMES",
+  "description": "Luxury perfume e-commerce store for Pakistan offering signature extraits, attars, and fragrances in PKR with Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

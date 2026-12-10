@@ -1,0 +1,327 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A luxury perfume product sold by E.K PERFUMES with PKR variant pricing and stock levels.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 2,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-friendly product slug"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 2,
+          "description": "Perfume display title"
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 140,
+          "minLength": 2,
+          "description": "Short scent profile tagline"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Oud & Woody",
+            "Amber & Oriental",
+            "Floral & Musk",
+            "Fresh & Citrus",
+            "Discovery Sets"
+          ],
+          "description": "Fragrance family category"
+        },
+        "collectionTag": {
+          "type": "string",
+          "enum": ["Featured", "Best Seller", "New Arrival", "Signature"],
+          "description": "Editorial collection classification"
+        },
+        "concentration": {
+          "type": "string",
+          "enum": ["Extrait de Parfum", "Eau de Parfum", "Attar Oil"],
+          "description": "Fragrance oil concentration"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1500,
+          "minLength": 10,
+          "description": "Detailed fragrance story and longevity details"
+        },
+        "notes": {
+          "type": "object",
+          "description": "Top, heart, and base scent pyramid notes"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "minLength": 1,
+          "description": "Primary studio product image path or URL"
+        },
+        "variants": {
+          "type": "array",
+          "description": "Bottle size options with PKR price and stock count"
+        },
+        "basePricePkr": {
+          "type": "number",
+          "description": "Starting price in Pakistani Rupees"
+        },
+        "totalStock": {
+          "type": "number",
+          "description": "Aggregate stock count across all bottle sizes"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the fragrance is listed in the storefront"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "subtitle",
+        "category",
+        "collectionTag",
+        "concentration",
+        "description",
+        "notes",
+        "imageUrl",
+        "variants",
+        "basePricePkr",
+        "totalStock",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed in PKR with delivery details, payment method, and status tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 3,
+          "pattern": "^[A-Z0-9-]+$",
+          "description": "Human-readable order reference"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional authenticated user UID or empty string for guest checkout"
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 2
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 25,
+          "minLength": 7
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 5
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80,
+          "minLength": 2
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Cash on Delivery", "Bank Transfer"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Pending", "Awaiting Verification", "Paid"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Dispatched", "Delivered", "Cancelled"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered perfume items (1 to 20)"
+        },
+        "subtotalPkr": {
+          "type": "number"
+        },
+        "shippingPkr": {
+          "type": "number"
+        },
+        "totalPkr": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "phone",
+        "email",
+        "address",
+        "city",
+        "notes",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "items",
+        "subtotalPkr",
+        "shippingPkr",
+        "totalPkr",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer contact message submitted through the Contact page.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 2
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 5
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1500,
+          "minLength": 5
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Reviewed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "contact", "message", "status", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Published customer review for E.K PERFUMES.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "maxLength": 80,
+          "minLength": 2
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 60,
+          "minLength": 2
+        },
+        "productName": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 2
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "maxLength": 600,
+          "minLength": 5
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "customerName",
+        "city",
+        "productName",
+        "rating",
+        "comment",
+        "isPublished",
+        "createdAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized store owner or administrator account.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120,
+          "minLength": 5
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog of E.K PERFUMES fragrances."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing delivery details and payment records."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Customer contact inquiries managed by admin."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified customer testimonials displayed on storefront."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized admin UIDs for role-based access control."
+    }
+  }
+}
